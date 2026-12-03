@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pos Keluar Parkir Wisata — Kasir Gerbang Keluar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6f558bac75a931b8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'motor-blue': '#2563EB',
+        'motor-blue-hover': '#1D4ED8',
+        'motor-blue-border': '#1E40AF',
+        'car-emerald': '#059669',
+        'car-emerald-hover': '#047857',
+        'car-emerald-border': '#065F46',
+        'status-online-dot': '#16A34A',
+        'status-online-bg': '#DCFCE7',
+        'status-online-text': '#15803D',
+        'success-tint': '#ECFDF5',
+        'success-border': '#10B981',
+        'success-text': '#065F46',
+        'action-blue-dark': '#1D4ED8',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-ticket': ['76px', { lineHeight: '84px', letterSpacing: '-2px', fontWeight: '800' }],
+        'display-ticket-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-input': ['52px', { lineHeight: '60px', letterSpacing: '2px', fontWeight: '800' }],
+        'display-input-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1px', fontWeight: '800' }],
+        'display-fee': ['42px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-fee-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=JetBrains+Mono:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col justify-between max-w-4xl mx-auto px-page-margin sm:px-gutter-xl py-gutter-lg sm:py-gutter-xl gap-gutter-lg">
+
+    <!-- 1. Top Compact Status Bar (Identical Shell to Pos Masuk) -->
+    <header class="w-full bg-light-surface-container border border-light-outline-variant rounded-lg px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Left: Gate Selector & Staff Name -->
+      <div class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center">
+          <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Pilih Pos Keluar</span>
+          <select id="gate-selector" aria-label="Pilih Pos Keluar" class="bg-light-surface-container-low text-light-on-surface font-title text-title-md border border-light-outline rounded-md px-gutter-md py-gutter-xs pr-8 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 cursor-pointer">
+            <option value="POS KELUAR 1 (OUT-1)" selected>POS KELUAR 1 (OUT-1)</option>
+            <option value="POS KELUAR 2 (OUT-2)">POS KELUAR 2 (OUT-2)</option>
+            <option value="POS KELUAR BUS (OUT-3)">POS KELUAR BUS (OUT-3)</option>
+          </select>
+        </label>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Petugas: Siti</span>
+        </span>
+      </div>
+
+      <!-- Right: Live Online Pill & Navigation Icon -->
+      <div class="flex items-center gap-gutter-sm relative">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-status-online-bg text-status-online-text rounded-full px-gutter-md py-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-status-online-dot" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">ONLINE</span>
+        </span>
+
+        <button id="nav-switch-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pindah ke Pos Masuk atau Laporan Shift" aria-expanded="false" aria-controls="nav-switch-menu" title="Pos Masuk / Laporan Shift" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container hover:bg-light-surface-container-low text-light-on-surface border border-light-outline rounded-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+        </button>
+
+        <!-- Compact Quick Switch Menu (Hidden by default) -->
+        <nav id="nav-switch-menu" aria-label="Navigasi Pos dan Laporan" hidden class="absolute right-0 top-12 z-20 w-56 bg-light-surface-container border border-light-outline rounded-md shadow-lg p-gutter-xs flex flex-col gap-gutter-xs">
+          <button type="button" class="nav-menu-item flex items-center gap-gutter-sm w-full text-left px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">login</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Pos Masuk (IN-1)</span>
+          </button>
+          <button type="button" class="nav-menu-item flex items-center gap-gutter-sm w-full text-left px-gutter-md py-gutter-sm rounded-sm hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">Laporan Shift</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Centered Cashier Workspace (max-w-xl / 576px on desktop, full width on mobile) -->
+    <main class="flex-1 flex flex-col justify-center w-full max-w-xl mx-auto gap-gutter-lg">
+
+      <!-- 2. Primary Input Card (Ticket Number Entry) -->
+      <section aria-label="Input Nomor Tiket Keluar" class="w-full">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <!-- Top Row: Segmented Toggle Pill for Entry Date -->
+          <div role="group" aria-label="Tanggal Masuk Tiket" class="grid grid-cols-2 gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-md border border-light-outline-variant">
+            <button id="toggle-today" type="button" aria-pressed="true" class="min-h-[48px] px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-sm bg-light-on-surface text-light-surface-container font-title text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Hari Ini (Normal)</span>
+            </button>
+            <button id="toggle-yesterday" type="button" aria-pressed="false" class="min-h-[48px] px-gutter-sm sm:px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-title text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Kemarin (Menginap)</span>
+            </button>
+          </div>
+
+          <!-- Center Input Field: Massive Numeric Input + Clear Button -->
+          <div class="relative w-full">
+            <label for="ticket-number-input" class="sr-only">Nomor Tiket Parkir</label>
+            <input id="ticket-number-input" type="text" inputmode="numeric" maxlength="6" value="0128" placeholder="0128" autocomplete="off" class="w-full min-h-[84px] bg-light-surface text-light-on-surface placeholder:text-light-outline font-display text-display-input tabular-nums text-center border-2 border-light-outline rounded-md px-14 py-gutter-md focus:border-light-primary focus:ring-4 focus:ring-light-primary/20 focus:outline-none">
+            <button id="btn-clear-input" type="button" aria-label="Hapus nomor tiket" title="Clear" class="absolute right-3 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <button id="btn-validate-pay" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] inline-flex items-center justify-center gap-gutter-sm bg-action-blue-dark hover:bg-motor-blue-border text-light-on-primary font-headline text-title-lg px-gutter-xl py-gutter-md rounded-md border-b-4 border-motor-blue-border shadow-sm transition-transform duration-state-change ease-state-change active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-blue-dark cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+            <span data-design-text-token="title-lg">VALIDASI &amp; BAYAR [ENTER]</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- 3. Live Payment Result & Gate Action Banner (Focal Point) -->
+      <section aria-label="Hasil Validasi Pembayaran" aria-live="polite" class="w-full">
+        <article id="result-banner" data-component-id="card-result-success" data-component-type="card" data-component-variant="filled" class="bg-success-tint border border-success-border/40 border-t-4 border-t-success-border rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+          <!-- Header Badge -->
+          <div class="inline-flex items-center gap-gutter-xs bg-status-online-bg text-success-text rounded-full px-gutter-md py-gutter-xs border border-success-border/30">
+            <span class="material-symbols-outlined text-title-lg text-status-online-dot" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span id="result-status-text" data-design-text-token="label-lg" class="font-label text-label-lg uppercase">
+              TIKET VALID • BUKA PALANG
+            </span>
+          </div>
+
+          <!-- Ticket Details Row -->
+          <p id="result-ticket-details" data-design-text-token="title-md" class="font-title text-title-md text-success-text tabular-nums text-pretty">
+            Nomor Tiket: #0128 • MOBIL (Masuk: IN-2 • 18:15 WIB)
+          </p>
+
+          <!-- Huge Fee Display -->
+          <div class="pt-gutter-xs">
+            <p id="result-fee-display" data-design-text-token="display-fee" class="font-display text-display-fee-mobile sm:text-display-fee text-success-text tabular-nums">
+              TARIF FLAT: Rp 5.000
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- 4. Bottom Compact Shift Summary Strip -->
+    <footer class="w-full max-w-xl mx-auto">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container border border-light-outline-variant rounded-lg px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">analytics</span>
+          <span id="shift-summary-text" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+            Shift Ini: 42 Kendaraan • Total: Rp 174.000
+          </span>
+        </div>
+
+        <button id="btn-view-recap" type="button" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-sm text-action-blue-dark hover:text-motor-blue-border font-title text-title-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer">
+          <span data-design-text-token="title-md">Lihat Rekap</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </article>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var vehicleCount = 42;
+      var totalRevenue = 174000;
+      var isOvernight = false;
+
+      var toggleToday = document.getElementById('toggle-today');
+      var toggleYesterday = document.getElementById('toggle-yesterday');
+      var ticketInput = document.getElementById('ticket-number-input');
+      var btnClear = document.getElementById('btn-clear-input');
+      var btnValidate = document.getElementById('btn-validate-pay');
+      var resultDetails = document.getElementById('result-ticket-details');
+      var resultFee = document.getElementById('result-fee-display');
+      var shiftSummary = document.getElementById('shift-summary-text');
+      var navSwitchBtn = document.getElementById('nav-switch-btn');
+      var navSwitchMenu = document.getElementById('nav-switch-menu');
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function setToggle(overnight) {
+        isOvernight = overnight;
+        if (!toggleToday || !toggleYesterday) return;
+        if (overnight) {
+          toggleToday.setAttribute('aria-pressed', 'false');
+          toggleToday.className = 'min-h-[48px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          toggleYesterday.setAttribute('aria-pressed', 'true');
+          toggleYesterday.className = 'min-h-[48px] px-gutter-md py-gutter-sm rounded-sm bg-light-on-surface text-light-surface-container font-title text-title-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        } else {
+          toggleToday.setAttribute('aria-pressed', 'true');
+          toggleToday.className = 'min-h-[48px] px-gutter-md py-gutter-sm rounded-sm bg-light-on-surface text-light-surface-container font-title text-title-md transition-colors duration-state-change ease-state-change cursor-pointer';
+          toggleYesterday.setAttribute('aria-pressed', 'false');
+          toggleYesterday.className = 'min-h-[48px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change cursor-pointer';
+        }
+      }
+
+      function processValidation() {
+        if (!ticketInput) return;
+        var raw = (ticketInput.value || '').trim() || '0128';
+        var padded = raw.padStart(4, '0');
+        var numVal = parseInt(raw, 10);
+        var isCar = isNaN(numVal) ? true : (numVal % 2 === 0);
+        var vehicleLabel = isCar ? 'MOBIL' : 'MOTOR';
+        var baseFee = isCar ? 5000 : 3000;
+        var fee = isOvernight ? baseFee * 2 : baseFee;
+
+        vehicleCount += 1;
+        totalRevenue += fee;
+
+        if (resultDetails) {
+          var lane = isCar ? 'IN-2' : 'IN-1';
+          var suffix = isOvernight ? ' • Kemarin' : '';
+          resultDetails.textContent = 'Nomor Tiket: #' + padded + ' • ' + vehicleLabel + ' (Masuk: ' + lane + ' • 18:15 WIB' + suffix + ')';
+        }
+        if (resultFee) {
+          resultFee.textContent = (isOvernight ? 'TARIF MENGINAP: ' : 'TARIF FLAT: ') + formatRupiah(fee);
+        }
+        if (shiftSummary) {
+          shiftSummary.textContent = 'Shift Ini: ' + vehicleCount + ' Kendaraan • Total: ' + formatRupiah(totalRevenue);
+        }
+      }
+
+      if (toggleToday) toggleToday.addEventListener('click', function () { setToggle(false); });
+      if (toggleYesterday) toggleYesterday.addEventListener('click', function () { setToggle(true); });
+
+      if (btnClear && ticketInput) {
+        btnClear.addEventListener('click', function () {
+          ticketInput.value = '';
+          ticketInput.focus();
+        });
+      }
+
+      if (btnValidate) {
+        btnValidate.addEventListener('click', processValidation);
+      }
+
+      if (ticketInput) {
+        ticketInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            processValidation();
+          }
+        });
+      }
+
+      if (navSwitchBtn && navSwitchMenu) {
+        navSwitchBtn.addEventListener('click', function () {
+          var isHidden = navSwitchMenu.hasAttribute('hidden');
+          if (isHidden) {
+            navSwitchMenu.removeAttribute('hidden');
+            navSwitchBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            navSwitchMenu.setAttribute('hidden', '');
+            navSwitchBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!navSwitchBtn.contains(e.target) && !navSwitchMenu.contains(e.target)) {
+            navSwitchMenu.setAttribute('hidden', '');
+            navSwitchBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

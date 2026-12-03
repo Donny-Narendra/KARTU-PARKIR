@@ -1,0 +1,6 @@
+{
+  "name": "Pos Parkir Wisata",
+  "description": "Sistem POS gerbang masuk, kasir gerbang keluar, dan laporan shift petugas parkir wisata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
